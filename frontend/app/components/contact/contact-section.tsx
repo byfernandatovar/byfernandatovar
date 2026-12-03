@@ -1,3 +1,4 @@
+import { Copy, useI18n } from "../../lib/i18n";
 import React, { useState, useRef } from "react"
 import { motion, useInView, useScroll, useTransform } from "framer-motion"
 import type { Variants } from "framer-motion"
@@ -18,6 +19,7 @@ type FormData = {
 }
 
 const ContactSection: React.FC = () => {
+  const { t } = useI18n();
   const sectionRef = useRef<HTMLElement | null>(null)
   const formRef = useRef<HTMLFormElement | null>(null)
   const isInView = useInView(sectionRef, { once: true, amount: 0.1 })
@@ -127,11 +129,10 @@ const ContactSection: React.FC = () => {
           className="text-center max-w-2xl"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-[#2C2A29] mb-6">
-            Thank you for reaching out!
+            <Copy text={"Thank you for reaching out!"} />
           </h2>
           <p className="text-lg text-[#6B7280] mb-8">
-            I'm thrilled to learn your story. I'll get back to you very soon to start
-            planning together this special chapter of your lives.
+            <Copy text={"I'm thrilled to learn your story. I'll get back to you very soon to start planning together this special chapter of your lives."} />
           </p>
         </motion.div>
       </section>
@@ -184,7 +185,7 @@ const ContactSection: React.FC = () => {
             </motion.div>
             
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 drop-shadow-2xl">
-              INQUIRE
+              <Copy text={"INQUIRE"} />
             </h1>
             
             <motion.div
@@ -204,18 +205,16 @@ const ContactSection: React.FC = () => {
               
               <div className="relative z-10 text-white leading-relaxed space-y-4 text-lg drop-shadow-lg">
                 <p>
-                I’m truly excited that you’re interested in my work. Every wedding is unique, 
-                and my intention is to tell your story in an authentic and heartfelt way.
+                <Copy text={"I’m truly excited that you’re interested in my work. Every wedding is unique, and my intention is to tell your story in an authentic and heartfelt way."} />
                 </p>
                 <p>
-                To get to know you better and understand what you’re looking for, I’m sharing this questionnaire.
-                Your answers will help me personalize the experience and make sure the important moments are captured with intention..
+                <Copy text={"To get to know you better and understand what you’re looking for, I’m sharing this questionnaire. Your answers will help me personalize the experience and make sure the important moments are captured with intention.."} />
                 </p>
                 <p>
-                Looking forward to connecting with you.
+                <Copy text={"Looking forward to connecting with you."} />
                 </p>
                 <p className="text-white font-medium italic text-xl pt-4">
-                  Warmly,<br />
+                  <Copy text={"Warmly,"} /><br />
                   Fernanda
                 </p>
               </div>
@@ -263,34 +262,34 @@ const ContactSection: React.FC = () => {
           {/* Section: About You */}
           <motion.div variants={itemVariants}>
             <div className="mb-8">
-              <h2 className="text-2xl font-bold text-[#2C2A29]">About You</h2>
-              <p className="text-sm text-[#6B7280]">Tell me about yourselves</p>
+              <h2 className="text-2xl font-bold text-[#2C2A29]"><Copy text={"About You"} /></h2>
+              <p className="text-sm text-[#6B7280]"><Copy text={"Tell me about yourselves"} /></p>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <FormField
-                label="Bride's Full Name"
+                label={t("Bride's Full Name")}
                 name="brideFullName"
                 value={formData.brideFullName}
                 onChange={handleChange}
-                placeholder="Enter the bride's name"
+                placeholder={t("Enter the bride's name")}
                 required
               />
               <FormField
-                label="Groom's Full Name"
+                label={t("Groom's Full Name")}
                 name="groomFullName"
                 value={formData.groomFullName}
                 onChange={handleChange}
-                placeholder="Enter the groom's name"
+                placeholder={t("Enter the groom's name")}
                 required
               />
               <FormField
-                label="Email"
+                label={t("Email")}
                 name="email"
                 type="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="email@example.com"
+                placeholder={t("email@example.com")}
                 required
               />
               <FormField
@@ -298,7 +297,7 @@ const ContactSection: React.FC = () => {
                 name="instagram"
                 value={formData.instagram}
                 onChange={handleChange}
-                placeholder="@username"
+                placeholder={t("@username")}
                 required
               />
             </div>
@@ -316,13 +315,13 @@ const ContactSection: React.FC = () => {
           {/* Section: Wedding Details */}
           <motion.div variants={itemVariants}>
             <div className="mb-8">
-              <h2 className="text-2xl font-bold text-[#2C2A29]">Wedding Details</h2>
-              <p className="text-sm text-[#6B7280]">Information about your big day</p>
+              <h2 className="text-2xl font-bold text-[#2C2A29]"><Copy text={"Wedding Details"} /></h2>
+              <p className="text-sm text-[#6B7280]"><Copy text={"Information about your big day"} /></p>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <FormField
-                label="Wedding Date"
+                label={t("Wedding Date")}
                 name="weddingDate"
                 type="date"
                 value={formData.weddingDate}
@@ -330,43 +329,43 @@ const ContactSection: React.FC = () => {
                 required
               />
               <FormField
-                label="Wedding City"
+                label={t("Wedding City")}
                 name="weddingCity"
                 value={formData.weddingCity}
                 onChange={handleChange}
-                placeholder="E.g: León, Guanajuato"
+                placeholder={t("E.g: León, Guanajuato")}
                 required
               />
               <FormField
-                label="Wedding Venue"
+                label={t("Wedding Venue")}
                 name="weddingVenue"
                 value={formData.weddingVenue}
                 onChange={handleChange}
-                placeholder="Venue name"
+                placeholder={t("Venue name")}
                 required
               />
               <FormField
-                label="Number of Guests"
+                label={t("Number of Guests")}
                 name="guestCount"
                 value={formData.guestCount}
                 onChange={handleChange}
-                placeholder="E.g: 150"
+                placeholder={t("E.g: 150")}
                 required
               />
               <FormField
-                label="Wedding Planner"
+                label={t("Wedding Planner")}
                 name="weddingPlanner"
                 value={formData.weddingPlanner}
                 onChange={handleChange}
-                placeholder="Wedding planner name (if applicable)"
+                placeholder={t("Wedding planner name (if applicable)")}
                 required
               />
               <FormField
-                label="Estimated Budget (MXN)"
+                label={t("Estimated Budget (MXN)")}
                 name="budget"
                 value={formData.budget}
                 onChange={handleChange}
-                placeholder="For the photography coverage"
+                placeholder={t("For the photography coverage")}
                 prefix="$"
                 required
               />
@@ -385,26 +384,26 @@ const ContactSection: React.FC = () => {
           {/* Section: Your Story */}
           <motion.div variants={itemVariants}>
             <div className="mb-8">
-              <h2 className="text-2xl font-bold text-[#2C2A29]">Your Story</h2>
-              <p className="text-sm text-[#6B7280]">I love hearing your stories</p>
+              <h2 className="text-2xl font-bold text-[#2C2A29]"><Copy text={"Your Story"} /></h2>
+              <p className="text-sm text-[#6B7280]"><Copy text={"I love hearing your stories"} /></p>
             </div>
             
             <div className="space-y-6">
               <TextAreaField
-                label="Tell me more about your wedding"
+                label={t("Tell me more about your wedding")}
                 name="weddingDetails"
                 value={formData.weddingDetails}
                 onChange={handleChange}
-                placeholder="Will it last the whole weekend or will you focus on just one day? What moments and events are most important to you and which ones do you want documented?"
+                placeholder={t("Will it last the whole weekend or will you focus on just one day? What moments and events are most important to you and which ones do you want documented?")}
                 rows={5}
                 required
               />
               <TextAreaField
-                label="Tell me more about your story"
+                label={t("Tell me more about your story")}
                 name="loveStory"
                 value={formData.loveStory}
                 onChange={handleChange}
-                placeholder="How did you meet? How did you get engaged? What do you like? I love hearing your stories!"
+                placeholder={t("How did you meet? How did you get engaged? What do you like? I love hearing your stories!")}
                 rows={5}
                 required
               />
@@ -419,7 +418,7 @@ const ContactSection: React.FC = () => {
               className="bg-red-50 border-2 border-red-200 rounded-xl p-4 text-center"
               variants={itemVariants}
             >
-              <p className="text-red-600 font-medium">{errorMessage}</p>
+              <p className="text-red-600 font-medium"><Copy text={errorMessage} /></p>
             </motion.div>
           )}
 
@@ -444,11 +443,11 @@ const ContactSection: React.FC = () => {
                       animate={{ rotate: 360 }}
                       transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                     />
-                    Sending...
+                    <Copy text={"Sending..."} />
                   </>
                 ) : (
                   <>
-                    Send message
+                    <Copy text={"Send message"} />
                   </>
                 )}
               </span>
@@ -460,7 +459,7 @@ const ContactSection: React.FC = () => {
             className="text-center text-sm text-[#6B7280] pt-4"
             variants={itemVariants}
           >
-            I'll get back to you within 24-48 hours
+            <Copy text={"I'll get back to you within 24-48 hours"} />
           </motion.p>
         </motion.form>
       </div>
@@ -512,7 +511,7 @@ const FormField: React.FC<FormFieldProps> = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      <label className="block text-sm font-medium text-[#4B5563] mb-2">
+      <label htmlFor={name} className="block text-sm font-medium text-[#4B5563] mb-2">
         {label}
         {required && <span className="text-[#BE9B5F] ml-1">*</span>}
       </label>
@@ -525,6 +524,7 @@ const FormField: React.FC<FormFieldProps> = ({
         <input
           ref={type === 'date' ? dateInputRef : undefined}
           type={type}
+          id={name}
           name={name}
           inputMode={type === 'date' ? 'none' : undefined}
           value={value}
@@ -600,12 +600,13 @@ const TextAreaField: React.FC<TextAreaFieldProps> = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      <label className="block text-sm font-medium text-[#4B5563] mb-2">
+      <label htmlFor={name} className="block text-sm font-medium text-[#4B5563] mb-2">
         {label}
         {required && <span className="text-[#BE9B5F] ml-1">*</span>}
       </label>
       <div className="relative">
         <textarea
+          id={name}
           name={name}
           value={value}
           onChange={onChange}

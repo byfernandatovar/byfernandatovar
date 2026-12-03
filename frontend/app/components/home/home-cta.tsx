@@ -1,3 +1,4 @@
+import { Copy, LocaleLink } from "../../lib/i18n";
 import Button from "../../ui/button";
 
 export function HomeCta() {
@@ -6,20 +7,20 @@ export function HomeCta() {
       <div className="absolute inset-0 bg-black/20"></div>
       <div className="relative z-10 max-w-2xl w-full text-center">
         <h2 className="text-4xl md:text-5xl font-semibold text-white mb-6 leading-tight">
-          Start your journey here.
+          <Copy text={"Start your journey here."} />
         </h2>
         <p className="text-lg md:text-xl text-white mb-12 font-normal">
-          Let me capture the most beautiful moments of your life.
+          <Copy text={"Let me capture the most beautiful moments of your life."} />
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <a href="/contact">
+          <LocaleLink href="/contact">
             <Button variant="primary">
-              Let's talk
+              <Copy text={"Let's talk"} />
             </Button>
-          </a>
-          <a href="/about">
-            <Button variant="secondary">Know Me</Button>
-          </a>
+          </LocaleLink>
+          <LocaleLink href="/about">
+            <Button variant="secondary"><Copy text={"Know Me"} /></Button>
+          </LocaleLink>
         </div>
       </div>
     </section>

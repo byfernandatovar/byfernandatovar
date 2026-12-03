@@ -1,3 +1,4 @@
+import { Copy } from "../../lib/i18n";
 // src/components/features.tsx
 
 import React, { useRef, useState, useEffect } from "react";
@@ -6,7 +7,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 interface Section {
   id: number;
   title: string;
-  description: React.ReactNode;
+  description: string;
   imageUrl: string;
   reverse?: boolean;
 }
@@ -15,11 +16,7 @@ const sections: Section[] = [
   {
     id: 1,
     title: "The Language of Presence",
-    description: (
-      <>
-        Where <em>emotion</em> becomes form and time slows into frame
-      </>
-    ),
+    description: 'Where emotion becomes form and time slows into frame',
     imageUrl:
       "/home-imgs/features/feature-1.webp",
     reverse: false,
@@ -27,11 +24,7 @@ const sections: Section[] = [
   {
     id: 2,
     title: "Light as Memory",
-    description: (
-      <>
-        Preserving <em>presence</em> with a quiet, documentary gaze
-      </>
-    ),
+    description: 'Preserving presence with a quiet, documentary gaze',
     imageUrl:
       "/home-imgs/features/feature-2.webp",
     reverse: true,
@@ -39,11 +32,7 @@ const sections: Section[] = [
   {
     id: 3,
     title: "Echoes in Light",
-    description: (
-      <>
-        Fleeting gestures shaped into gentle <em>permanence</em>
-      </>
-    ),
+    description: 'Fleeting gestures shaped into gentle permanence',
     imageUrl:
       "/home-imgs/features/feature-3.webp",
     reverse: false,
@@ -109,13 +98,13 @@ const Features: React.FC = () => {
           >
             <motion.div style={{ y: isMobile ? 0 : translateContents[index] }} className="w-full md:w-auto">
               <h2 className="text-black text-4xl md:text-6xl max-w-sm">
-                {section.title}
+                <Copy text={section.title} />
               </h2>
               <motion.p
                 style={{ y: isMobile ? 0 : translateContents[index] }}
                 className="text-black/70 text-lg md:text-xl max-w-sm mt-6 md:mt-10"
               >
-                {section.description}
+                <Copy text={section.description} />
               </motion.p>
             </motion.div>
 
@@ -129,7 +118,7 @@ const Features: React.FC = () => {
               <img
                 src={section.imageUrl}
                 className="w-full h-full object-cover"
-                alt={`Section ${section.id}`}
+                alt={""}
               />
             </motion.div>
           </div>

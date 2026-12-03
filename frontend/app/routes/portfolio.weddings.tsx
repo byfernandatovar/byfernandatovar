@@ -1,23 +1,11 @@
+import { galleryLabels } from "../lib/locale";
+import { pageMeta } from "../lib/page-meta";
 import type { Route } from "./+types/portfolio.weddings";
 import { CategoryGallery } from "../components/portfolio/category-gallery";
 import { getPortfolioCategory, getImageUrls } from "../lib/sanity";
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Bodas | Portafolio - Fernanda Tovar" },
-    { name: "description", content: "Tu día especial documentado con arte y sentimiento. Fotografía de bodas emotiva y atemporal." },
-    {
-      name: "keywords",
-      content: "fotografía bodas, fotógrafo bodas, boda destino, reportaje boda, fotos novia"
-    },
-    { property: "og:title", content: "Bodas | Portafolio - Fernanda Tovar" },
-    { property: "og:description", content: "Tu día especial documentado con arte y sentimiento. Fotografía de bodas emotiva y atemporal." },
-    { property: "og:image", content: "/portfolio-imgs/weddings/1.webp" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:image", content: "/portfolio-imgs/weddings/1.webp" },
-    { name: "twitter:title", content: "Bodas | Portafolio - Fernanda Tovar" },
-    { name: "twitter:description", content: "Tu día especial documentado con arte y sentimiento. Fotografía de bodas emotiva y atemporal." },
-  ];
+export function meta({ location }: Route.MetaArgs) {
+  return pageMeta(location.pathname, "weddings", "/portfolio-imgs/weddings/1.webp");
 }
 
 export async function loader() {
@@ -29,8 +17,8 @@ export async function loader() {
     : Array.from({ length: 12 }, (_, i) => `/portfolio-imgs/weddings/${i + 1}.webp`);
 
   return {
-    title: category?.title || "Weddings",
-    subtitle: category?.subtitle || "Eternal Moments",
+    title: galleryLabels.weddings.title,
+    subtitle: galleryLabels.weddings.subtitle,
     images,
   };
 }

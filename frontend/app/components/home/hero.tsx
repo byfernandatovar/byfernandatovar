@@ -1,3 +1,4 @@
+import { LocaleLink, useI18n } from "../../lib/i18n";
 // hero.tsx
 import React, {
     useEffect,
@@ -260,6 +261,7 @@ import React, {
   // Hero component (antes Preview)
   // ======================
   export const Hero: React.FC = () => {
+    const { t } = useI18n();
     const [scope, animate] = useAnimate();
   
     useEffect(() => {
@@ -286,113 +288,113 @@ import React, {
   
         <Floating sensitivity={-1} className="overflow-hidden">
           <FloatingElement depth={0.5} className="top-[8%] left-[11%]">
-            <a href={exampleImages[0].link}>
+            <LocaleLink href={exampleImages[0].link}>
               <motion.img
                 initial={{ opacity: 0 }}
                 src={exampleImages[0].url}
-                alt={exampleImages[0].title}
+                alt={t(exampleImages[0].title)}
                 className="w-16 h-16 md:w-24 md:h-24 object-cover hover:scale-105 duration-200 cursor-pointer transition-transform"
               />
-            </a>
+            </LocaleLink>
           </FloatingElement>
   
           <FloatingElement depth={1} className="top-[10%] left-[32%]">
-            <a href={exampleImages[1].link}>
+            <LocaleLink href={exampleImages[1].link}>
               <motion.img
                 initial={{ opacity: 0 }}
                 src={exampleImages[1].url}
-                alt={exampleImages[1].title}
+                alt={t(exampleImages[1].title)}
                 className="w-20 h-20 md:w-28 md:h-28 object-cover hover:scale-105 duration-200 cursor-pointer transition-transform"
               />
-            </a>
+            </LocaleLink>
           </FloatingElement>
   
           <FloatingElement depth={2} className="top-[2%] left-[53%]">
-            <a href={exampleImages[2].link}>
+            <LocaleLink href={exampleImages[2].link}>
               <motion.img
                 initial={{ opacity: 0 }}
                 src={exampleImages[2].url}
-                alt={exampleImages[2].title}
+                alt={t(exampleImages[2].title)}
                 className="w-28 h-40 md:w-40 md:h-52 object-cover hover:scale-105 duration-200 cursor-pointer transition-transform"
               />
-            </a>
+            </LocaleLink>
           </FloatingElement>
   
           <FloatingElement depth={1} className="top-[0%] left-[83%]">
-            <a href={exampleImages[3].link}>
+            <LocaleLink href={exampleImages[3].link}>
               <motion.img
                 initial={{ opacity: 0 }}
                 src={exampleImages[3].url}
-                alt={exampleImages[3].title}
+                alt={t(exampleImages[3].title)}
                 className="w-24 h-24 md:w-32 md:h-32 object-cover hover:scale-105 duration-200 cursor-pointer transition-transform"
               />
-            </a>
+            </LocaleLink>
           </FloatingElement>
   
           <FloatingElement depth={1} className="top-[40%] left-[2%]">
-            <a href={exampleImages[4].link}>
+            <LocaleLink href={exampleImages[4].link}>
               <motion.img
                 initial={{ opacity: 0 }}
                 src={exampleImages[4].url}
-                alt={exampleImages[4].title}
+                alt={t(exampleImages[4].title)}
                 className="w-28 h-28 md:w-36 md:h-36 object-cover hover:scale-105 duration-200 cursor-pointer transition-transform"
               />
-            </a>
+            </LocaleLink>
           </FloatingElement>
   
           <FloatingElement depth={2} className="top-[70%] left-[77%]">
-            <a href={exampleImages[7].link}>
+            <LocaleLink href={exampleImages[7].link}>
               <motion.img
                 initial={{ opacity: 0 }}
                 src={exampleImages[7].url}
-                alt={exampleImages[7].title}
+                alt={t(exampleImages[7].title)}
                 className="w-28 h-28 md:w-36 md:h-48 object-cover hover:scale-105 duration-200 cursor-pointer transition-transform"
               />
-            </a>
+            </LocaleLink>
           </FloatingElement>
   
           <FloatingElement depth={4} className="top-[73%] left-[15%]">
-            <a href={exampleImages[5].link}>
+            <LocaleLink href={exampleImages[5].link}>
               <motion.img
                 initial={{ opacity: 0 }}
                 src={exampleImages[5].url}
-                alt={exampleImages[5].title}
+                alt={t(exampleImages[5].title)}
                 className="w-40 md:w-52 h-full object-cover hover:scale-105 duration-200 cursor-pointer transition-transform"
               />
-            </a>
+            </LocaleLink>
           </FloatingElement>
   
           <FloatingElement depth={1} className="top-[80%] left-[50%]">
-            <a href={exampleImages[6].link}>
+            <LocaleLink href={exampleImages[6].link}>
               <motion.img
                 initial={{ opacity: 0 }}
                 src={exampleImages[6].url}
-                alt={exampleImages[6].title}
+                alt={t(exampleImages[6].title)}
                 className="w-24 h-24 md:w-32 md:h-32 object-cover hover:scale-105 duration-200 cursor-pointer transition-transform"
               />
-            </a>
+            </LocaleLink>
           </FloatingElement>
 
           <FloatingElement depth={1.5} className="top-[25%] left-[65%]">
-            <a href={exampleImages[8].link}>
+            <LocaleLink href={exampleImages[8].link}>
               <motion.img
                 initial={{ opacity: 0 }}
                 src={exampleImages[8].url}
-                alt={exampleImages[8].title}
+                alt={t(exampleImages[8].title)}
                 className="w-20 h-20 md:w-28 md:h-28 object-cover hover:scale-105 duration-200 cursor-pointer transition-transform"
               />
-            </a>
+            </LocaleLink>
           </FloatingElement>
 
           <FloatingElement depth={2.5} className="top-[55%] left-[90%]">
-            <a href={exampleImages[9].link}>
+            <LocaleLink href={exampleImages[9].link}>
               <motion.img
                 initial={{ opacity: 0 }}
                 src={exampleImages[9].url}
-                alt={exampleImages[9].title}
+                alt={t(exampleImages[9].title)}
                 className="w-24 h-32 md:w-32 md:h-44 object-cover hover:scale-105 duration-200 cursor-pointer transition-transform"
               />
-            </a>
+            </LocaleLink>
           </FloatingElement>
         </Floating>
       </div>

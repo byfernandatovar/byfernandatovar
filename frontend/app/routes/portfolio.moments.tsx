@@ -1,23 +1,11 @@
+import { galleryLabels } from "../lib/locale";
+import { pageMeta } from "../lib/page-meta";
 import type { Route } from "./+types/portfolio.moments";
 import { CategoryGallery } from "../components/portfolio/category-gallery";
 import { getPortfolioCategory, getImageUrls } from "../lib/sanity";
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Momentos | Portafolio - Fernanda Tovar" },
-    { name: "description", content: "Instantes fugaces llenos de emoción. Capturando la espontaneidad y belleza de lo cotidiano." },
-    {
-      name: "keywords",
-      content: "fotografía lifestyle, momentos espontáneos, fotografía documental, vida real, emociones"
-    },
-    { property: "og:title", content: "Momentos | Portafolio - Fernanda Tovar" },
-    { property: "og:description", content: "Instantes fugaces llenos de emoción. Capturando la espontaneidad y belleza de lo cotidiano." },
-    { property: "og:image", content: "/portfolio-imgs/moments/1.webp" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:image", content: "/portfolio-imgs/moments/1.webp" },
-    { name: "twitter:title", content: "Momentos | Portafolio - Fernanda Tovar" },
-    { name: "twitter:description", content: "Instantes fugaces llenos de emoción. Capturando la espontaneidad y belleza de lo cotidiano." },
-  ];
+export function meta({ location }: Route.MetaArgs) {
+  return pageMeta(location.pathname, "moments", "/portfolio-imgs/moments/1.webp");
 }
 
 export async function loader() {
@@ -29,8 +17,8 @@ export async function loader() {
     : Array.from({ length: 12 }, (_, i) => `/portfolio-imgs/moments/${i + 1}.webp`);
 
   return {
-    title: category?.title || "Moments",
-    subtitle: category?.subtitle || "Life Captured",
+    title: galleryLabels.moments.title,
+    subtitle: galleryLabels.moments.subtitle,
     images,
   };
 }

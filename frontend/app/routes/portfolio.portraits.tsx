@@ -1,23 +1,11 @@
+import { galleryLabels } from "../lib/locale";
+import { pageMeta } from "../lib/page-meta";
 import type { Route } from "./+types/portfolio.portraits";
 import { CategoryGallery } from "../components/portfolio/category-gallery";
 import { getPortfolioCategory, getImageUrls } from "../lib/sanity";
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Retratos | Portafolio - Fernanda Tovar" },
-    { name: "description", content: "Retratos que van más allá de una imagen. Sesiones personales que resaltan tu esencia y personalidad." },
-    {
-      name: "keywords",
-      content: "fotografía retratos, sesión personal, retrato artístico, book fotos"
-    },
-    { property: "og:title", content: "Retratos | Portafolio - Fernanda Tovar" },
-    { property: "og:description", content: "Retratos que van más allá de una imagen. Sesiones personales que resaltan tu esencia y personalidad." },
-    { property: "og:image", content: "/portfolio-imgs/portraits/1.webp" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:image", content: "/portfolio-imgs/portraits/1.webp" },
-    { name: "twitter:title", content: "Retratos | Portafolio - Fernanda Tovar" },
-    { name: "twitter:description", content: "Retratos que van más allá de una imagen. Sesiones personales que resaltan tu esencia y personalidad." },
-  ];
+export function meta({ location }: Route.MetaArgs) {
+  return pageMeta(location.pathname, "portraits", "/portfolio-imgs/portraits/1.webp");
 }
 
 export async function loader() {
@@ -29,8 +17,8 @@ export async function loader() {
     : Array.from({ length: 12 }, (_, i) => `/portfolio-imgs/portraits/${i + 1}.webp`);
 
   return {
-    title: category?.title || "Portraits",
-    subtitle: category?.subtitle || "Soul Stories",
+    title: galleryLabels.portraits.title,
+    subtitle: galleryLabels.portraits.subtitle,
     images,
   };
 }

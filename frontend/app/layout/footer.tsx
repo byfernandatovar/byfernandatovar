@@ -1,3 +1,4 @@
+import { Copy, LocaleLink, useI18n } from "../lib/i18n";
 import React from "react";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 
@@ -34,6 +35,9 @@ const footerLinkGroups: FooterLinkGroup[] = [
       { title: "Home", href: "/" },
       { title: "About", href: "/about" },
       { title: "Contact", href: "/contact" },
+      { title: "Pricing", href: "/pricing" },
+      { title: "Precios León", href: "/precios/leon" },
+      { title: "Precios destino", href: "/precios/destino" },
     ],
   },
   {
@@ -49,6 +53,7 @@ const footerLinkGroups: FooterLinkGroup[] = [
 
 // ===== Footer ancho completo =====
 export default function Footer() {
+  const { t } = useI18n();
   return (
     <footer className="w-full bg-[#F0EBE1]">
       <div className="flex w-full flex-col gap-10 px-4 py-10 md:px-12 lg:px-20 xl:px-32">
@@ -58,14 +63,11 @@ export default function Footer() {
           <div className="w-full space-y-4 relative z-[1]">
             <img
               src="/textlogo-2.png"
-              alt="Logo"
+              alt={t("Logo")}
               className="w-auto h-20 object-contain"
             />
             <p className="text-[#7D7873] mt-4 text-sm leading-relaxed">
-              I believe in capturing the authentic, unscripted moments that make
-              your story unique. My approach combines editorial art with
-              documentary storytelling to create timeless images that you will
-              treasure for generations.
+              <Copy text={"I believe in capturing the authentic, unscripted moments that make your story unique. My approach combines editorial art with documentary storytelling to create timeless images that you will treasure for generations."} />
             </p>
           </div>
 
@@ -74,18 +76,18 @@ export default function Footer() {
             {footerLinkGroups.map((group) => (
               <div key={group.label} className="w-full">
                 <h3 className="text-sm text-[#7D7873] uppercase tracking-wide">
-                  {group.label}
+                  <Copy text={group.label} />
                 </h3>
                 <ul className="text-[#7D7873] mt-4 space-y-2 text-sm md:text-xs lg:text-sm">
                   {group.links.map((link) => (
                     <li key={link.title}>
-                      <a
+                      <LocaleLink
                         href={link.href}
                         className="inline-flex items-center transition-all duration-300 hover:text-black"
                       >
                         {link.icon && <link.icon className="me-1 size-4" />}
-                        {link.title}
-                      </a>
+                        <Copy text={link.title} />
+                      </LocaleLink>
                     </li>
                   ))}
                 </ul>
@@ -96,13 +98,13 @@ export default function Footer() {
           {/* Columna redes sociales */}
           <div className="flex flex-col items-start space-y-4 relative z-[1]">
             <h3 className="text-sm text-[#7D7873] uppercase tracking-wide">
-              Follow me
+              <Copy text={"Follow me"} />
             </h3>
             <div className="flex gap-3">
               {socialLinks.map((link) => {
                 const Icon = link.icon;
                 return Icon ? (
-                  <a
+                  <LocaleLink
                     key={link.title}
                     href={link.href}
                     aria-label={link.title}
@@ -111,7 +113,7 @@ export default function Footer() {
                     rel="noreferrer"
                   >
                     <Icon className="size-5 text-[#7D7873]" />
-                  </a>
+                  </LocaleLink>
                 ) : null;
               })}
             </div>
@@ -120,17 +122,17 @@ export default function Footer() {
 
         {/* Línea final */}
         <div className="text-[#7D7873] flex flex-col items-center justify-between gap-2 border-t pt-3 text-xs md:flex-row md:text-sm">
-          <p>© 2025 By Fernanda Tovar. All rights reserved.</p>
+          <p><Copy text={"© 2025 By Fernanda Tovar. All rights reserved."} /></p>
           <p>
-            Designed and developed by{" "}
-            <a
+            <Copy text={"Designed and developed by"} />{" "}
+            <LocaleLink
               href="https://blinksites.mx"
               target="_blank"
               rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-black"
             >
               Blink Sites
-            </a>
+            </LocaleLink>
           </p>
         </div>
       </div>

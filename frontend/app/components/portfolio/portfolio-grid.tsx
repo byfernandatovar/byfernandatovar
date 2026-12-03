@@ -1,3 +1,4 @@
+import { Copy, useI18n } from "../../lib/i18n";
 import React from "react";
 import { motion } from "framer-motion";
 
@@ -14,6 +15,7 @@ interface PortfolioGridProps {
 }
 
 export const PortfolioGrid = ({ categories }: PortfolioGridProps) => {
+  const { href } = useI18n();
   return (
     <div className="min-h-screen py-32 px-6 md:px-12 lg:px-24">
       <div className="max-w-7xl mx-auto">
@@ -24,9 +26,9 @@ export const PortfolioGrid = ({ categories }: PortfolioGridProps) => {
           transition={{ duration: 0.8 }}
           className="text-center mb-20"
         >
-          <h1 className="text-4xl md:text-6xl text-black mb-6">Portfolio</h1>
+          <h1 className="text-4xl md:text-6xl text-black mb-6"><Copy text={"Portfolio"} /></h1>
           <p className="text-lg md:text-xl text-[#7D7873] max-w-2xl mx-auto">
-            Discover my photography collections where every image tells a unique story
+            <Copy text={"Discover my photography collections where every image tells a unique story"} />
           </p>
         </motion.div>
 
@@ -35,7 +37,7 @@ export const PortfolioGrid = ({ categories }: PortfolioGridProps) => {
           {categories.map((category, index) => (
             <motion.a
               key={category.id}
-              href={category.href}
+              href={href(category.href)}
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.15 }}
@@ -60,13 +62,13 @@ export const PortfolioGrid = ({ categories }: PortfolioGridProps) => {
                   transition={{ delay: index * 0.15 + 0.3, duration: 0.6 }}
                 >
                   <p className="text-[#BE9B5F] text-sm md:text-base uppercase tracking-widest mb-2">
-                    {category.subtitle}
+                    <Copy text={category.subtitle} />
                   </p>
                   <h2 className="text-white text-3xl md:text-4xl font-light mb-4 group-hover:translate-x-2 transition-transform duration-300">
-                    {category.title}
+                    <Copy text={category.title} />
                   </h2>
                   <div className="flex items-center text-white/80 text-sm group-hover:text-white transition-colors duration-300">
-                    <span className="mr-2">Explore</span>
+                    <span className="mr-2"><Copy text={"Explore"} /></span>
                     <motion.span
                       className="text-xl"
                       animate={{ x: [0, 5, 0] }}

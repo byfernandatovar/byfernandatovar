@@ -1,3 +1,4 @@
+import { Copy } from "../../lib/i18n";
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 
@@ -84,7 +85,7 @@ const ImmersiveScrollGallery: React.FC<ImmersiveScrollGalleryProps> = ({
             >
               <img
                 src={src}
-                alt={`Zoom image ${index + 1}`}
+                alt=""
                 className="object-cover w-full h-full"
               />
             </div>
@@ -103,9 +104,7 @@ const ImmersiveScrollGallery: React.FC<ImmersiveScrollGalleryProps> = ({
             className="text-[#4b3f33] text-2xl md:text-3xl font-normal font-heading"
             style={{ lineHeight: 1.2 }}
           >
-            Specializing in weddings and couples, the work centers presence as the heart of every story.
-            It seeks to capture what endures—authentic gestures, unspoken glances, and moments that reveal the essence of each connection.
-            Through a sensitive, luminous gaze, the ephemeral is transformed into lasting memories, allowing light to write a subtle poetry within every photograph.
+            <Copy text={"Specializing in weddings and couples, the work centers presence as the heart of every story. It seeks to capture what endures—authentic gestures, unspoken glances, and moments that reveal the essence of each connection. Through a sensitive, luminous gaze, the ephemeral is transformed into lasting memories, allowing light to write a subtle poetry within every photograph."} />
           </h1>
         </motion.div>
       </div>

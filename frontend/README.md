@@ -1,5 +1,21 @@
 # Welcome to React Router!
 
+## Site languages
+
+Spanish is the default at `/`; English uses `/en`. Every public page has both
+versions. The ES / EN navigation links switch to the equivalent page and preserve
+query parameters and anchors.
+
+Shared copy lives in `app/lib/messages.ts` as Spanish / English pairs; page titles
+and descriptions live in `app/lib/page-meta.ts`. Use `Copy` for shared text,
+`useI18n().t()` for string attributes, and `LocaleLink` or `ButtonLink` for internal
+links. Keep asset URLs, contact API requests, and brochure downloads unprefixed.
+Each pricing page downloads the supplied brochure for its destination and language.
+
+Run `npm run typecheck` and `npm run test:i18n` after language changes. The latter
+builds the production site and checks both language versions of all public pages;
+gallery rendering checks read the published Sanity dataset.
+
 A modern, production-ready template for building full-stack React applications using React Router.
 
 [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)

@@ -1,3 +1,4 @@
+import { pageMeta } from "../lib/page-meta";
 import type { Route } from "./+types/home";
 import { Hero } from "../components/home/hero";
 import Features from "../components/home/features";
@@ -7,25 +8,8 @@ import { HomeCta } from "../components/home/home-cta";
 import BeigeDivider from "../ui/beige-divider";
 import { HomeCta2 } from "~/components/home/home-cta-2";
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Fernanda Tovar - Fotografía de Bodas y Retratos" },
-    {
-      name: "description",
-      content: "Fotografía de bodas, parejas y retratos. Capturando momentos auténticos y atemporales con un estilo documental y artístico."
-    },
-    {
-      name: "keywords",
-      content: "fotógrafa de bodas, fotografía de parejas, retratos, fotografía documental, boda, fernanda tovar"
-    },
-    { property: "og:title", content: "Fernanda Tovar - Fotografía de Bodas y Retratos" },
-    { property: "og:description", content: "Capturando momentos auténticos y atemporales con un estilo documental y artístico." },
-    { property: "og:image", content: "/home-imgs/hero/hero-1.webp" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:image", content: "/home-imgs/hero/hero-1.webp" },
-    { name: "twitter:title", content: "Fernanda Tovar - Fotografía de Bodas y Retratos" },
-    { name: "twitter:description", content: "Capturando momentos auténticos y atemporales con un estilo documental y artístico." },
-  ];
+export function meta({ location }: Route.MetaArgs) {
+  return pageMeta(location.pathname, "home", "/home-imgs/hero/hero-1.webp");
 }
 
 export default function Home() {

@@ -1,8 +1,10 @@
+import { Copy, useI18n } from "../../lib/i18n";
 import React, { useRef } from "react"
 import { motion, useScroll, useTransform, useInView } from "framer-motion"
 import type { Variants } from "framer-motion"
 
 const AboutUsSection: React.FC = () => {
+  const { t } = useI18n();
   const sectionRef = useRef<HTMLElement | null>(null)
   const textRef = useRef<HTMLDivElement | null>(null)
   const isInView = useInView(sectionRef, { once: true, amount: 0.1 })
@@ -67,9 +69,9 @@ const AboutUsSection: React.FC = () => {
       <div className="relative min-h-screen flex items-center">
         <div className="container mx-auto px-6 md:px-12 lg:px-20 py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
+
             {/* Left content */}
-            <motion.div 
+            <motion.div
               className="lg:col-span-5 order-2 lg:order-1"
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
@@ -78,23 +80,23 @@ const AboutUsSection: React.FC = () => {
               {/* Name intro */}
               <motion.div variants={fadeUp} className="mb-12">
                 <h2 className="mt-12 text-5xl md:text-6xl lg:text-7xl font-light text-[#000000] leading-[1.1]">
-                  I'm <span className="italic font-normal text-[#BE9B5F]">Fer</span>,
+                  <Copy text={"I'm"} /> <span className="italic font-normal text-[#BE9B5F]">Fer</span>,
                 </h2>
                 <p className="mt-2 text-2xl md:text-3xl text-[#000000] font-light">
-                  photographer for 13 years.
+                  <Copy text={"photographer for 13 years."} />
                 </p>
               </motion.div>
 
               {/* First paragraph - highlighted */}
-              <motion.p 
+              <motion.p
                 variants={fadeUp}
                 className="text-lg md:text-xl text-[#000000] font-light leading-relaxed mb-8 border-l-2 border-[#BE9B5F]/50 pl-6"
               >
-                {paragraphs[0]}
+                <Copy text={paragraphs[0]} />
               </motion.p>
 
               {/* Decorative element */}
-              <motion.div 
+              <motion.div
                 variants={fadeIn}
                 className="flex items-center gap-4 my-10"
               >
@@ -103,16 +105,16 @@ const AboutUsSection: React.FC = () => {
               </motion.div>
 
               {/* Second paragraph */}
-              <motion.p 
+              <motion.p
                 variants={fadeUp}
                 className="text-[#000000] leading-relaxed text-base md:text-lg"
               >
-                {paragraphs[1]}
+                <Copy text={paragraphs[1]} />
               </motion.p>
             </motion.div>
 
             {/* Right - Main image */}
-            <motion.div 
+            <motion.div
               className="lg:col-span-7 order-1 lg:order-2 relative"
               initial={{ opacity: 0, x: 50 }}
               animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
@@ -120,13 +122,13 @@ const AboutUsSection: React.FC = () => {
             >
               <div className="relative">
                 {/* Main image container */}
-                <motion.div 
+                <motion.div
                   className="relative aspect-[3/4] md:aspect-[4/5] overflow-hidden"
                   style={{ y: y2 }}
                 >
                   <img
                     src="/about-img.webp"
-                    alt="Fernanda Tovar - Photographer"
+                    alt={t("Fernanda Tovar - Photographer")}
                     className="w-full h-full object-cover grayscale-[20%] contrast-[1.05]"
                   />
                   {/* Subtle overlay */}
@@ -143,7 +145,7 @@ const AboutUsSection: React.FC = () => {
                 >
                   <img
                     src="/about-img-2.webp"
-                    alt="Fernanda working"
+                    alt={t("Fernanda working")}
                     className="w-full h-full object-cover"
                   />
                   <div className="absolute inset-0 border border-[#BE9B5F]/30" />
@@ -163,7 +165,7 @@ const AboutUsSection: React.FC = () => {
       </div>
 
       {/* Second section - Philosophy - Editorial Style */}
-      <motion.div 
+      <motion.div
         ref={textRef}
         className="relative md:pt-24 pt-12 bg-[#F0EBE1]"
         initial="hidden"
@@ -171,31 +173,30 @@ const AboutUsSection: React.FC = () => {
         variants={containerVariants}
       >
         <div className="container mx-auto px-6 md:px-12 lg:px-20">
-          
+
           {/* Big statement - Presencia */}
-          <motion.div 
+          <motion.div
             variants={fadeUp}
             className="max-w-5xl mx-auto mb-16 md:mb-24"
           >
             <div className="relative">
               <h1 className="relative z-10 text-3xl md:text-5xl lg:text-6xl font-light text-[#2C2A29] leading-[1.3] tracking-tight">
-                I work from <span className="italic text-[#BE9B5F]">presence</span>.
+                <Copy text={"I work from"} /> <span className="italic text-[#BE9B5F]"><Copy text={"presence"} /></span>.
               </h1>
               <p className="relative z-10 mt-2 text-2xl md:text-4xl lg:text-5xl font-light text-[#5C5856] leading-[1.3]">
-                From being there, really there.
+                <Copy text={"From being there, really there."} />
               </p>
             </div>
           </motion.div>
 
           {/* Flowing paragraph */}
-          <motion.div 
+          <motion.div
             variants={fadeUp}
             className="max-w-2xl ml-auto mr-0 md:mr-20 mb-20 md:mb-32"
           >
             <p className="text-lg md:text-xl text-[#3D3B39] text-right leading-relaxed font-light">
-              Sometimes I guide, but most of the time I listen to what the moment asks for: 
-              <span className="text-[#BE9B5F]"> soft light</span>, a minimal movement, 
-              a second of <span className="italic">intimacy</span> that becomes eternal.
+              <Copy text={"Sometimes I guide, but most of the time I listen to what the moment asks for:"} />
+              <span className="text-[#BE9B5F]"> <Copy text={"soft light"} /></span><Copy text={", a minimal movement, a second of"} /> <span className="italic"><Copy text={"intimacy"} /></span> <Copy text={"that becomes eternal."} />
             </p>
           </motion.div>
 
@@ -209,15 +210,15 @@ const AboutUsSection: React.FC = () => {
                 variants={fadeUp}
                 className="text-xl md:text-2xl text-[#6B6866] font-light"
               >
-                I don't pursue technical perfection as a goal.
+                <Copy text={"I don't pursue technical perfection as a goal."} />
               </motion.p>
 
               <motion.div variants={fadeUp}>
                 <p className="text-2xl md:text-4xl text-[#2C2A29] font-light">
-                  I pursue something far more valuable:
+                  <Copy text={"I pursue something far more valuable:"} />
                 </p>
                 <p className="mt-2 text-3xl md:text-5xl text-[#BE9B5F] italic font-light">
-                  photographs that have soul.
+                  <Copy text={"photographs that have soul."} />
                 </p>
               </motion.div>
 
@@ -225,7 +226,7 @@ const AboutUsSection: React.FC = () => {
                 variants={fadeUp}
                 className="text-lg md:text-xl text-[#5C5856] italic pt-4"
               >
-                Images that you can see years later and still feel alive.
+                <Copy text={"Images that you can see years later and still feel alive."} />
               </motion.p>
             </div>
           </motion.div>
@@ -236,14 +237,14 @@ const AboutUsSection: React.FC = () => {
             className="max-w-xl ml-auto mr-0 text-right mb-20"
           >
             <p className="text-lg md:text-xl text-[#3D3B39] leading-relaxed font-light mb-6">
-              My intention is simple: create photos that feel
-              <span className="text-[#BE9B5F] font-normal"> elegant</span>,
-              <span className="text-[#BE9B5F] font-normal"> honest</span> and
-              <span className="text-[#BE9B5F] font-normal"> deeply</span>
-              <span className="text-[#BE9B5F] font-bold italic"> yours</span>.
+              <Copy text={"My intention is simple: create photos that feel"} />
+              <span className="text-[#BE9B5F] font-normal"> <Copy text={"elegant"} /></span>,
+              <span className="text-[#BE9B5F] font-normal"> <Copy text={"honest"} /></span> <Copy text={"and"} />
+              <span className="text-[#BE9B5F] font-normal"> <Copy text={"deeply"} /></span>
+              <span className="text-[#BE9B5F] font-bold italic"> <Copy text={"yours"} /></span>.
             </p>
             <p className="text-base md:text-lg text-[#7D7873] italic mb-6">
-              If our energy combines, everything else flows.
+              <Copy text={"If our energy combines, everything else flows."} />
             </p>
 
             {/* Signature */}

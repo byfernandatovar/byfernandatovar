@@ -1,23 +1,11 @@
+import { galleryLabels } from "../lib/locale";
+import { pageMeta } from "../lib/page-meta";
 import type { Route } from "./+types/portfolio.couples";
 import { CategoryGallery } from "../components/portfolio/category-gallery";
 import { getPortfolioCategory, getImageUrls } from "../lib/sanity";
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Parejas | Portafolio - Fernanda Tovar" },
-    { name: "description", content: "Historias de amor capturadas con naturalidad. Sesiones de pareja que reflejan conexión y complicidad." },
-    {
-      name: "keywords",
-      content: "fotografía parejas, sesión engagement, fotos novios, amor, conexión"
-    },
-    { property: "og:title", content: "Parejas | Portafolio - Fernanda Tovar" },
-    { property: "og:description", content: "Historias de amor capturadas con naturalidad. Sesiones de pareja que reflejan conexión y complicidad." },
-    { property: "og:image", content: "/portfolio-imgs/couples/1.webp" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:image", content: "/portfolio-imgs/couples/1.webp" },
-    { name: "twitter:title", content: "Parejas | Portafolio - Fernanda Tovar" },
-    { name: "twitter:description", content: "Historias de amor capturadas con naturalidad. Sesiones de pareja que reflejan conexión y complicidad." },
-  ];
+export function meta({ location }: Route.MetaArgs) {
+  return pageMeta(location.pathname, "couples", "/portfolio-imgs/couples/1.webp");
 }
 
 export async function loader() {
@@ -29,8 +17,8 @@ export async function loader() {
     : Array.from({ length: 12 }, (_, i) => `/portfolio-imgs/couples/${i + 1}.webp`);
 
   return {
-    title: category?.title || "Couples",
-    subtitle: category?.subtitle || "Love & Connection",
+    title: galleryLabels.couples.title,
+    subtitle: galleryLabels.couples.subtitle,
     images,
   };
 }

@@ -1,0 +1,84 @@
+/* Match the existing home/about sections and shared Button component. */
+.pricing-page { background: #F0EBE1; color: #000; color-scheme: light; overflow: clip; font-size: 18px; line-height: 1.6; }
+.pricing-wrap { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
+.pricing-page h1, .pricing-page h2, .pricing-page h3, .pricing-page p { margin: 0; }
+.pricing-page h1, .pricing-page h2, .pricing-page h3 { font-weight: 400; line-height: 1.15; }
+.pricing-page h1 { font-size: clamp(48px, 6vw, 80px); }
+.pricing-page h2 { font-size: clamp(36px, 4.2vw, 60px); }
+.pricing-page a:focus-visible { outline: 2px solid #BE9B5F; outline-offset: 6px; }
+.pricing-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
+.pricing-actions-centered { justify-content: center; }
+.pricing-download { margin-top: 28px; }
+.pricing-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10%; min-height: 100dvh; padding-block: 160px 90px; }
+.pricing-eyebrow { color: #7D7873; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 24px !important; }
+.pricing-intro { color: #000b; font-size: 22px; max-width: 420px; margin: 32px 0 40px !important; }
+.pricing-hero-images { position: relative; padding: 0 0 50px 32px; }
+.pricing-hero-main { display: block; width: 100%; height: 570px; object-fit: cover; }
+.pricing-hero-detail { position: absolute; bottom: 0; left: -24px; width: 38%; height: 42%; object-fit: cover; border: 8px solid #F0EBE1; }
+.pricing-letter { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12%; padding-block: 80px 120px; }
+.pricing-letter p, .pricing-terms p { color: #000b; margin-bottom: 24px; }
+.pricing-letter .pricing-signature { color: #BE9B5F; margin-top: 32px; font-size: 24px; }
+.pricing-collections { padding-block: 40px 80px; scroll-margin-top: 130px; }
+.pricing-collection { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 12%; padding-block: 80px; }
+.pricing-collection:nth-of-type(2) .pricing-collection-photo { order: 2; }
+.pricing-collection-photo { overflow: hidden; }
+.pricing-collection-photo img { display: block; width: 100%; height: 600px; object-fit: cover; }
+.pricing-collection h3 { max-width: 440px; font-size: clamp(36px, 4vw, 56px); }
+.pricing-medium { color: #7D7873; font-size: 22px; margin-top: 16px !important; }
+.pricing-collection ul { list-style: none; padding: 0; margin: 30px 0; color: #000b; }
+.pricing-collection li { padding-block: 4px; }
+.pricing-rates { margin: 0 0 32px; }
+.pricing-rates > div { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; max-width: 360px; padding-block: 6px; }
+.pricing-rates dt { color: #7D7873; }
+.pricing-rates dd { margin: 0; font-size: 30px; font-variant-numeric: tabular-nums; }
+.pricing-currency { color: #7D7873; font-size: 16px; }
+.pricing-extras, .pricing-reservation { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12%; padding-block: 80px; }
+.pricing-extras dl { margin: 0; }
+.pricing-extra { display: flex; justify-content: space-between; gap: 28px; padding: 20px 0; border-bottom: 1px solid #A59B82; }
+.pricing-extra:first-child { padding-top: 0; }
+.pricing-extra dt { color: #000b; }
+.pricing-extra dd { margin: 0; font-size: 25px; white-space: nowrap; }
+.pricing-reservation { padding-bottom: 120px; }
+.pricing-closing { position: relative; min-height: 85dvh; display: grid; place-items: center; padding: 100px 24px; text-align: center; }
+.pricing-closing > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.pricing-closing::after { content: ""; position: absolute; inset: 0; background: #0004; }
+.pricing-closing-copy { position: relative; z-index: 1; }
+.pricing-closing h2 { color: white; margin-bottom: 40px; }
+.pricing-index { padding-block: 150px 100px; min-height: 100dvh; }
+.pricing-index h1 { text-align: center; font-size: clamp(42px, 5vw, 60px); margin-bottom: 64px; }
+.pricing-destinations { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+.pricing-destination { display: block; position: relative; overflow: hidden; aspect-ratio: 3 / 4; }
+.pricing-destination img { width: 100%; height: 100%; object-fit: cover; }
+.pricing-destination::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, #0009); }
+.pricing-destination h2 { position: absolute; bottom: 40px; left: 40px; right: 24px; z-index: 1; color: white; font-size: clamp(30px, 3vw, 42px); }
+@media (prefers-reduced-motion: no-preference) {
+  .pricing-hero-copy { animation: pricing-enter .8s both; }
+  .pricing-hero-images { animation: pricing-enter 1s .12s both; }
+  .pricing-collection-photo img { transition: transform .7s; }
+  .pricing-collection-photo:hover img { transform: scale(1.025); }
+  .pricing-destination img { transition: transform .6s; }
+  .pricing-destination:hover img, .pricing-destination:focus-visible img { transform: scale(1.05); }
+  @keyframes pricing-enter { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+}
+@media (max-width: 767px) {
+  .pricing-wrap { width: calc(100% - 48px); }
+  .pricing-hero, .pricing-letter, .pricing-collection, .pricing-extras, .pricing-reservation { grid-template-columns: 1fr; gap: 36px; }
+  .pricing-hero { padding-block: 145px 60px; }
+  .pricing-intro { font-size: 20px; margin: 24px 0 32px !important; }
+  .pricing-hero-images { padding: 0 0 30px 24px; margin-top: 15px; }
+  .pricing-hero-main { height: 440px; }
+  .pricing-hero-detail { left: 0; border-width: 5px; }
+  .pricing-letter { padding-block: 40px 70px; }
+  .pricing-collections { padding-block: 30px; }
+  .pricing-collection { padding-block: 45px; }
+  .pricing-collection-photo img { height: 430px; }
+  .pricing-collection:nth-of-type(2) .pricing-collection-photo { order: 0; }
+  .pricing-extras, .pricing-reservation { padding-block: 50px; }
+  .pricing-extra { gap: 16px; }
+  .pricing-extra dd { font-size: 23px; }
+  .pricing-reservation { padding-bottom: 70px; }
+  .pricing-index { padding-block: 140px 70px; }
+  .pricing-index h1 { margin-bottom: 40px; }
+  .pricing-destinations { grid-template-columns: 1fr; gap: 28px; }
+  .pricing-destination h2 { left: 24px; bottom: 28px; }
+}

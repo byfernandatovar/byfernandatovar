@@ -1,3 +1,4 @@
+import { Copy, useI18n } from "../../lib/i18n";
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -18,6 +19,7 @@ export const CategoryGallery: React.FC<CategoryGalleryProps> = ({
   subtitle,
   images,
 }) => {
+  const { t, href } = useI18n();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [imageHeights, setImageHeights] = useState<number[]>([]);
 
@@ -150,10 +152,10 @@ export const CategoryGallery: React.FC<CategoryGalleryProps> = ({
             className="mb-4"
           >
             <span className="text-[#BE9B5F] text-sm md:text-base uppercase tracking-widest">
-              {subtitle}
+              <Copy text={subtitle} />
             </span>
           </motion.div>
-          <h1 className="text-5xl md:text-7xl text-black mb-6">{title}</h1>
+          <h1 className="text-5xl md:text-7xl text-black mb-6"><Copy text={title} /></h1>
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
@@ -164,14 +166,14 @@ export const CategoryGallery: React.FC<CategoryGalleryProps> = ({
 
         {/* Back button */}
         <motion.a
-          href="/portfolio"
+          href={href("/portfolio")}
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
           className="inline-flex items-center text-[#7D7873] hover:text-black transition-colors mb-12 group"
         >
           <span className="mr-2 group-hover:-translate-x-1 transition-transform duration-300">←</span>
-          Back to Portfolio
+          <Copy text={"Back to Portfolio"} />
         </motion.a>
 
         {/* Masonry Gallery Layout - Desktop (3 balanced columns) */}
@@ -194,7 +196,7 @@ export const CategoryGallery: React.FC<CategoryGalleryProps> = ({
                       <div className="relative overflow-hidden">
                         <motion.img
                           src={imageItem.src}
-                          alt={`${title} ${imageItem.index + 1}`}
+                          alt={`${t(title)} ${imageItem.index + 1}`}
                           className="w-full h-auto"
                           whileHover={{ scale: 1.02 }}
                           transition={{ duration: 0.6, ease: "easeOut" }}
@@ -223,7 +225,7 @@ export const CategoryGallery: React.FC<CategoryGalleryProps> = ({
               <div className="relative overflow-hidden">
                 <img
                   src={image}
-                  alt={`${title} ${index + 1}`}
+                  alt={`${t(title)} ${index + 1}`}
                   className="w-full h-auto"
                 />
               </div>
@@ -249,7 +251,7 @@ export const CategoryGallery: React.FC<CategoryGalleryProps> = ({
                 <button
                   onClick={closeLightbox}
                   className="p-2 hover:text-white transition-colors"
-                  aria-label="Cerrar"
+                  aria-label={t("Cerrar")}
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
@@ -272,7 +274,7 @@ export const CategoryGallery: React.FC<CategoryGalleryProps> = ({
                   className={`absolute left-2 md:left-6 top-1/2 -translate-y-1/2 p-3 text-white/60 hover:text-white transition-all z-10 ${
                     selectedIndex === 0 ? "opacity-30 cursor-not-allowed" : "hover:bg-white/10 rounded-full"
                   }`}
-                  aria-label="Anterior"
+                  aria-label={t("Anterior")}
                 >
                   <svg className="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M15 19l-7-7 7-7" />
@@ -292,7 +294,7 @@ export const CategoryGallery: React.FC<CategoryGalleryProps> = ({
                   >
                     <img
                       src={images[selectedIndex]}
-                      alt={`${title} ${selectedIndex + 1}`}
+                      alt={`${t(title)} ${selectedIndex + 1}`}
                       className="max-w-full max-h-[80vh] object-contain select-none"
                       draggable={false}
                     />
@@ -309,7 +311,7 @@ export const CategoryGallery: React.FC<CategoryGalleryProps> = ({
                   className={`absolute right-2 md:right-6 top-1/2 -translate-y-1/2 p-3 text-white/60 hover:text-white transition-all z-10 ${
                     selectedIndex === images.length - 1 ? "opacity-30 cursor-not-allowed" : "hover:bg-white/10 rounded-full"
                   }`}
-                  aria-label="Siguiente"
+                  aria-label={t("Siguiente")}
                 >
                   <svg className="w-8 h-8 md:w-10 md:h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 5l7 7-7 7" />
@@ -319,8 +321,8 @@ export const CategoryGallery: React.FC<CategoryGalleryProps> = ({
 
               {/* Keyboard hint - desktop only */}
               <div className="hidden md:flex justify-center pb-4 text-white/40 text-xs tracking-wider gap-6">
-                <span>← → navegar</span>
-                <span>ESC cerrar</span>
+                <span><Copy text={"← → navegar"} /></span>
+                <span><Copy text={"ESC cerrar"} /></span>
               </div>
             </motion.div>
           )}

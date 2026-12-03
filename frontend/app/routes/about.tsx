@@ -1,26 +1,10 @@
+import { pageMeta } from "../lib/page-meta";
 import type { Route } from "./+types/about";
 import AboutUsSection from "../components/about/about-section";
 import AboutCta from "../components/about/about-cta";
 
-export function meta({}: Route.MetaArgs) {
-  return [
-    { title: "Sobre mí | Fernanda Tovar - Fotógrafa" },
-    {
-      name: "description",
-      content: "Conoce más sobre Fernanda Tovar y su pasión por capturar historias de amor auténticas. Fotógrafa profesional.",
-    },
-    {
-      name: "keywords",
-      content: "sobre mi, fernanda tovar, fotógrafa biografía, experiencia fotografía bodas"
-    },
-    { property: "og:title", content: "Sobre mí | Fernanda Tovar - Fotógrafa" },
-    { property: "og:description", content: "Conoce más sobre Fernanda Tovar y su pasión por capturar historias de amor auténticas." },
-    { property: "og:image", content: "/about-img.webp" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:image", content: "/about-img.webp" },
-    { name: "twitter:title", content: "Sobre mí | Fernanda Tovar - Fotógrafa" },
-    { name: "twitter:description", content: "Conoce más sobre Fernanda Tovar y su pasión por capturar historias de amor auténticas." },
-  ];
+export function meta({ location }: Route.MetaArgs) {
+  return pageMeta(location.pathname, "about", "/about-img.webp");
 }
 
 export default function About() {

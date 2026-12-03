@@ -15,17 +15,24 @@ import useSmoothScroll from "./hooks/useSmoothScroll";
 import useScrollToTop from "./hooks/useScrollToTop";
 import Footer from "./layout/footer";
 import Navbar from "./layout/navbar";
+import { localeFromPath, localizedPath } from "./lib/locale";
+import { Copy } from "./lib/i18n";
 
 export const links: Route.LinksFunction = () => [];
 
 const FB_PIXEL_ID = import.meta.env.VITE_FB_PIXEL_ID || "854634404069923";
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  const locale = localeFromPath(pathname);
   return (
-    <html lang="en">
+    <html lang={locale}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="alternate" hrefLang="es" href={localizedPath(pathname, "es")} />
+        <link rel="alternate" hrefLang="en" href={localizedPath(pathname, "en")} />
+        <link rel="alternate" hrefLang="x-default" href={localizedPath(pathname, "es")} />
         <Meta />
         <Links />
         {/* Meta Pixel Code */}
@@ -101,8 +108,8 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
-      <p>{details}</p>
+      <h1><Copy text={message} /></h1>
+      <p><Copy text={details} /></p>
       {stack && (
         <pre className="w-full p-4 overflow-x-auto">
           <code>{stack}</code>
