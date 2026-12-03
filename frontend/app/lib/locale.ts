@@ -7,8 +7,8 @@ export function localeFromPath(pathname: string): Locale {
 }
 
 export function localizedPath(href: string, locale: Locale): string {
-  // Assets, form endpoints, external URLs and same-page anchors keep their URLs.
-  if (!href.startsWith("/") || href.startsWith("//") || /^\/(?:api|brochures)(?:\/|$)/.test(href)) return href;
+  // Form endpoints, external URLs and same-page anchors keep their URLs.
+  if (!href.startsWith("/") || href.startsWith("//") || /^\/api(?:\/|$)/.test(href)) return href;
   const stripped = href.replace(/^\/en(?=\/|$|[?#])/, "");
   const path = stripped.startsWith("/") ? stripped : `/${stripped}`;
   return locale === "es" ? path : `/en${path === "/" ? "" : path}`;

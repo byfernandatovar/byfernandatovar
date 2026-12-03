@@ -8,7 +8,6 @@
 .pricing-page a:focus-visible { outline: 2px solid #BE9B5F; outline-offset: 6px; }
 .pricing-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; }
 .pricing-actions-centered { justify-content: center; }
-.pricing-download { margin-top: 28px; }
 .pricing-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10%; min-height: 100dvh; padding-block: 160px 90px; }
 .pricing-eyebrow { color: #7D7873; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 24px !important; }
 .pricing-intro { color: #000b; font-size: 22px; max-width: 420px; margin: 32px 0 40px !important; }

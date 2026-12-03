@@ -9,13 +9,13 @@ const locations = {
   leon: {
     label: "León", title: "Bodas en León", hero: pricingImages.leonHero, detail: pricingImages.leonDetail, portrait: pricingImages.leonClosing,
     collections: [pricingImages.leonSignature, pricingImages.leonPhotography, pricingImages.leonVideography],
-    brochure: { es: "brochure-leon.pdf", en: "brochure-leon-en.pdf" }, gathering: 8000,
+    gathering: 8000,
     prices: [[100000, 115000], [65000, 75000], [45000, 55000]],
   },
   destino: {
     label: "destino", title: "Destination Weddings", hero: pricingImages.destinationHero, detail: pricingImages.destinationDetail, portrait: pricingImages.destinationClosing,
     collections: [pricingImages.destinationSignature, pricingImages.destinationPhotography, pricingImages.destinationVideography],
-    brochure: { es: "brochure-destino.pdf", en: "brochure-destino-en.pdf" }, gathering: 15000,
+    gathering: 15000,
     prices: [[110000, 130000], [75000, 85000], [55000, 65000]],
   },
 } as const;
@@ -117,7 +117,7 @@ export default function PricingPage({ location }: { location: Location }) {
       </section>
 
       <section className="pricing-reservation pricing-wrap" aria-labelledby="reservation-title">
-        <div><h2 id="reservation-title"><Copy text={"Términos y condiciones"} /></h2><ButtonLink className="pricing-download" variant="secondary" tone="dark" href={`/brochures/${data.brochure[locale]}`} download><Copy text={"Descargar brochure"} /></ButtonLink></div>
+        <h2 id="reservation-title"><Copy text={"Términos y condiciones"} /></h2>
         <div className="pricing-terms">{terms.map(term => <p key={term}><Copy text={term} /></p>)}</div>
       </section>
 

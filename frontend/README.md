@@ -9,8 +9,7 @@ query parameters and anchors.
 Shared copy lives in `app/lib/messages.ts` as Spanish / English pairs; page titles
 and descriptions live in `app/lib/page-meta.ts`. Use `Copy` for shared text,
 `useI18n().t()` for string attributes, and `LocaleLink` or `ButtonLink` for internal
-links. Keep asset URLs, contact API requests, and brochure downloads unprefixed.
-Each pricing page downloads the supplied brochure for its destination and language.
+links. Keep asset URLs and contact API requests outside localized navigation.
 
 Run `npm run typecheck` and `npm run test:i18n` after language changes. The latter
 builds the production site and checks both language versions of all public pages;

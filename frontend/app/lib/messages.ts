@@ -588,10 +588,6 @@ export const messages: Record<string, readonly [string, string]> = {
     "Términos y condiciones",
     "Terms and conditions"
   ],
-  "Descargar brochure": [
-    "Descargar folleto",
-    "Download brochure"
-  ],
   "Qué alegría ser parte": [
     "Qué alegría ser parte",
     "So happy to be part"

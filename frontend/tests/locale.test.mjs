@@ -22,8 +22,8 @@ test('language switching preserves the page, search parameters and anchor', () =
   assert.equal(localizedPath('/en/precios/leon', 'en'), '/en/precios/leon');
 });
 
-test('downloads, external destinations, endpoints and anchors are not prefixed', () => {
-  for (const path of ['/api/contact', '/brochures/brochure-leon.pdf', '#paquetes', 'https://instagram.com/byfernandatovar/', '//example.com', 'mailto:hello@example.com']) {
+test('external destinations, endpoints and anchors are not prefixed', () => {
+  for (const path of ['/api/contact', '#paquetes', 'https://instagram.com/byfernandatovar/', '//example.com', 'mailto:hello@example.com']) {
     assert.equal(localizedPath(path, 'en'), path);
   }
 });
@@ -34,6 +34,5 @@ test('both languages have their own navigation and booking terms', () => {
   assert.equal(translate('Pricing', 'en'), 'Pricing');
   assert.match(translate('Para reservar la fecha, se requiere un anticipo del 35% del monto total.', 'en'), /35%/);
   assert.match(translate('Los viáticos están incluidos para cualquier destino dentro de la República Mexicana.', 'en'), /within Mexico/);
-  assert.equal(translate('Descargar brochure', 'en'), 'Download brochure');
   assert.equal(translate('The Signature', 'es'), 'The Signature');
 });

@@ -32,9 +32,7 @@ for (const locale of ['es', 'en']) {
       if (page === '/precios/leon') assert.ok(text.includes('$100,000') && text.includes('$115,000'));
       if (page === '/precios/destino') assert.ok(text.includes('$110,000') && text.includes('$130,000'));
       if (page.startsWith('/precios/')) {
-        const destination = page.endsWith('/leon') ? 'leon' : 'destino';
-        const suffix = locale === 'en' ? '-en' : '';
-        assert.ok(html.includes(`href="/brochures/brochure-${destination}${suffix}.pdf"`), 'Brochure matches destination and language');
+        assert.ok(!/href="[^"]*\.pdf(?:[?#][^"]*)?"/i.test(html), 'Pricing pages do not offer PDF downloads');
       }
     });
   }
