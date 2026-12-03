@@ -23,7 +23,7 @@ export function LanguageSwitcher() {
   const locale = localeFromPath(location.pathname);
   const current = `${location.pathname}${location.search}${location.hash}`;
   return (
-    <nav aria-label={translate("Idioma", locale)} className="flex shrink-0 items-center gap-3 rounded-sm bg-[#F0EBE1] px-3 text-sm text-[#7D7873]">
+    <nav aria-label={translate("Idioma", locale)} className="flex shrink-0 items-center gap-3 rounded-sm bg-[#F0EBE1] px-3 text-sm text-[#7D7873] shadow-[0_2px_8px_rgba(125,120,115,0.12)]">
       {(["es", "en"] as const).map(language => (
         <a key={language} href={localizedPath(current, language)} hrefLang={language} lang={language}
           aria-label={language === "es" ? "Español" : "English"}
