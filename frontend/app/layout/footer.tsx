@@ -35,9 +35,6 @@ const footerLinkGroups: FooterLinkGroup[] = [
       { title: "Home", href: "/" },
       { title: "About", href: "/about" },
       { title: "Contact", href: "/contact" },
-      { title: "Pricing", href: "/pricing" },
-      { title: "Precios León", href: "/precios/leon" },
-      { title: "Precios destino", href: "/precios/destino" },
     ],
   },
   {

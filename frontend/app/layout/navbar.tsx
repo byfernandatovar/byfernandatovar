@@ -154,13 +154,11 @@ const MobileMenuLink = ({
   href,
   setMenuOpen,
   hasSubmenu,
-  submenuItems,
 }: {
   children: React.ReactNode;
   href: string;
   setMenuOpen: (value: boolean) => void;
   hasSubmenu?: boolean;
-  submenuItems?: { name: string; href: string; subtitle: string }[];
 }) => {
   const { t } = useI18n();
   const [submenuOpen, setSubmenuOpen] = useState(false);
@@ -196,7 +194,7 @@ const MobileMenuLink = ({
         </div>
         {submenuOpen && (
           <div className="bg-[#F0EBE1] pl-6">
-            {(submenuItems ?? portfolioCategories).map((category) => (
+            {portfolioCategories.map((category) => (
               <LocaleLink
                 key={category.name}
                 href={category.href}
@@ -258,7 +256,6 @@ const MobileMenu = () => {
                   href={l.href}
                   setMenuOpen={setOpen}
                   hasSubmenu={!!l.component}
-                  submenuItems={l.text === "Pricing" ? pricingCategories : undefined}
                 >
                   <Copy text={l.text} />
                 </MobileMenuLink>
@@ -322,27 +319,4 @@ const LINKS = [
     href: "/portfolio",
     component: PortfolioFlyout,
   },
-  { text: "Pricing", href: "/pricing", component: PricingFlyout },
 ];
-
-const pricingCategories = [
-  { name: "Precios León", href: "/precios/leon", subtitle: "Fotografía + Video" },
-  { name: "Precios destino", href: "/precios/destino", subtitle: "Destination Weddings" },
-];
-
-function PricingFlyout() {
-  return (
-    <div className="w-64 bg-white p-6 shadow-xl rounded-lg">
-      <div className="space-y-3">
-        {pricingCategories.map((category) => (
-          <LocaleLink key={category.name} href={category.href} className="block group">
-            <div className="p-3 rounded-md hover:bg-[#F0EBE1] transition-colors duration-200">
-              <h3 className="text-black text-base font-medium group-hover:text-[#BE9B5F] transition-colors"><Copy text={category.name} /></h3>
-              <p className="text-[#7D7873] text-xs mt-1"><Copy text={category.subtitle} /></p>
-            </div>
-          </LocaleLink>
-        ))}
-      </div>
-    </div>
-  );
-}

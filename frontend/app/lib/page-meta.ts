@@ -113,7 +113,7 @@ const pages: Record<string, readonly [readonly [string, string], readonly [strin
   ]
 };
 
-export function pageMeta(pathname: string, page: string, image: string) {
+export function pageMeta(pathname: string, page: string, image: string, { noindex = false } = {}) {
   const locale = localeFromPath(pathname);
   const index = locale === "es" ? 0 : 1;
   const [titles, descriptions] = pages[page];
@@ -122,6 +122,7 @@ export function pageMeta(pathname: string, page: string, image: string) {
   return [
     { title },
     { name: "description", content: description },
+    ...(noindex ? [{ name: "robots", content: "noindex" }] : []),
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:image", content: image },

@@ -5,7 +5,7 @@ import "../components/pricing/pricing.css";
 import { pricingImages } from "../components/pricing/pricing-images";
 
 export function meta({ location }: Route.MetaArgs) {
-  return pageMeta(location.pathname, "pricing", pricingImages.leonCover.src);
+  return pageMeta(location.pathname, "pricing", pricingImages.leonCover.src, { noindex: true });
 }
 
 const destinations = [

@@ -19,7 +19,15 @@ for (const locale of ['es', 'en']) {
       assert.match(html, new RegExp(`<html lang="${locale}"`));
       const text = visible(html);
       const prefix = locale === 'en' ? '/en' : '';
-      for (const target of ['/about', '/contact', '/pricing', '/portfolio']) assert.ok(html.includes(`href="${prefix}${target}"`), `${target} keeps ${locale}`);
+      for (const target of ['/about', '/contact', '/portfolio']) assert.ok(html.includes(`href="${prefix}${target}"`), `${target} keeps ${locale}`);
+      const isPricingPage = page === '/pricing' || page.startsWith('/precios/');
+      const noindex = /<meta name="robots" content="noindex"\s*\/?\s*>/;
+      if (isPricingPage) {
+        assert.match(html, noindex);
+      } else {
+        assert.doesNotMatch(html, noindex);
+        assert.doesNotMatch(html, /href="(?:\/en)?\/(?:pricing|precios\/(?:leon|destino))"/);
+      }
       assert.ok(html.includes('hrefLang="es"') || html.includes('hrefLang="en"') || html.includes('hreflang="es"'));
       if (locale === 'es') {
         assert.ok(text.includes('Sobre mí'));
